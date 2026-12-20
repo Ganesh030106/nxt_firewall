@@ -30,7 +30,7 @@ export default function LogTable({ logs, isLoading, onRefresh }: LogTableProps) 
     if (!confirm(`Teach AI that traffic from ${srcIp} is SAFE?`)) return;
     
     setFeedbackLoadingId(logId);
-    let protoId = protoStr === "TCP" ? 1 : protoStr === "UDP" ? 2 : 0;
+    const protoId = protoStr === "TCP" ? 1 : protoStr === "UDP" ? 2 : 0;
     
     fetch("http://127.0.0.1:5000/api/feedback/false_positive", {
       method: "POST",
@@ -113,7 +113,7 @@ export default function LogTable({ logs, isLoading, onRefresh }: LogTableProps) 
                 const isAlert = log.action === "ALERT";
                 
                 // Color tags based on threat logic
-                let rowBgClass = isBlocked 
+                const rowBgClass = isBlocked 
                   ? "bg-rose-950/20 hover:bg-rose-950/30 text-rose-300" 
                   : isAlert 
                     ? "bg-amber-950/20 hover:bg-amber-950/30 text-amber-300" 

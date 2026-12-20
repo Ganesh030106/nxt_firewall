@@ -1,0 +1,9 @@
+{
+  "model_type": "IsolationForest",
+  "n_estimators": 200,
+  "contamination": 0.001,
+  "threshold": 2.7645309131253145e-17,
+  "training_samples": 20000,
+  "n_features": 49,
+  "trained_at": "2026-03-18T10:21:35.207726"
+}

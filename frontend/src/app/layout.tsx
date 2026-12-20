@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sentinel-X | AI Hybrid Firewall & EDR Command Center",
-  description: "Intelligent next-generation network defense and host security console.",
+  title: "Sentinel-X | AI-NGFW, Hybrid Firewall & EDR Command Center",
+  description:
+    "Unified AI-Driven Next-Generation Firewall, Zero Trust micro-segmentation, MITRE ATT&CK telemetry, SOAR playbooks, and host EDR console.",
 };
 
 export default function RootLayout({

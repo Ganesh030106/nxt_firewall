@@ -22,9 +22,14 @@ export default function SystemLogsPage() {
   };
 
   useEffect(() => {
-    fetchSystemLogs();
+    const timer = setTimeout(() => {
+      fetchSystemLogs();
+    }, 0);
     const interval = setInterval(fetchSystemLogs, 8000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
   }, []);
 
   return (

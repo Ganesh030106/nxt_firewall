@@ -64,7 +64,10 @@ export default function Dashboard() {
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
 
   const visContainerRef = useRef<HTMLDivElement>(null);
-  const networkInstanceRef = useRef<any>(null);
+  const networkInstanceRef = useRef<{
+    destroy: () => void;
+    on: (event: string, cb: (params: { nodes?: string[] }) => void) => void;
+  } | null>(null);
 
   const handleBlockNode = (ip: string) => {
     if (!confirm(`Are you sure you want to block IP address ${ip}?`)) return;
@@ -131,7 +134,7 @@ export default function Dashboard() {
         setSystemStatus(data.status);
         
         // Detect Ransomware Alert
-        const hasRansomware = data.logs.some((log: any) => 
+        const hasRansomware = data.logs.some((log: { reason: string }) => 
           log.reason.includes("Rapid Encryption") || log.reason.includes("Ransomware")
         );
         setRansomwareAlert(hasRansomware);
@@ -145,8 +148,10 @@ export default function Dashboard() {
 
   // 1. Initial Load and Socket.IO Connection
   useEffect(() => {
-    setMounted(true);
-    fetchDashboardData();
+    const timer = setTimeout(() => {
+      setMounted(true);
+      fetchDashboardData();
+    }, 0);
 
     // Establish WebSocket Connection with Flask
     const socket = io("http://127.0.0.1:5000");
@@ -161,6 +166,7 @@ export default function Dashboard() {
     });
 
     return () => {
+      clearTimeout(timer);
       socket.disconnect();
     };
   }, []);
@@ -175,7 +181,7 @@ export default function Dashboard() {
     let active = true;
     let topologyInterval: NodeJS.Timeout;
 
-    import("vis-network").then((visModule: any) => {
+    import("vis-network").then((visModule) => {
       if (!active) return;
 
       const initGraph = () => {
@@ -188,7 +194,7 @@ export default function Dashboard() {
             
             const nodes = new visModule.DataSet(graphData.nodes);
             const edges = new visModule.DataSet(
-              graphData.edges.map((e: any) => ({
+              graphData.edges.map((e: { from: string; to: string; color?: string }) => ({
                 ...e,
                 id: `${e.from}-${e.to}`
               }))
@@ -223,7 +229,7 @@ export default function Dashboard() {
             );
 
             // Add click event listener to inspect threat node
-            networkInstanceRef.current.on("click", (params: any) => {
+            networkInstanceRef.current.on("click", (params: { nodes?: string[] }) => {
               if (params.nodes && params.nodes.length > 0) {
                 const nodeId = params.nodes[0];
                 if (nodeId !== "You") {

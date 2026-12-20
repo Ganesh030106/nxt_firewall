@@ -1,0 +1,19 @@
+{
+  "model_type": "BERT",
+  "base_model": "bert-base-uncased",
+  "classes": [
+    "benign",
+    "sql_injection",
+    "xss",
+    "command_injection",
+    "path_traversal",
+    "ldap_injection",
+    "xml_injection",
+    "ssrf",
+    "rce",
+    "deserialization",
+    "log4j"
+  ],
+  "max_length": 512,
+  "trained_at": "2026-03-18T10:21:36.419190"
+}

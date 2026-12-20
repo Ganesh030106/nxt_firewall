@@ -39,6 +39,12 @@ The system is designed with a **decoupled full-stack architecture**, featuring a
 *   **Live Threat Topology Map:** Uses a client-side canvas-based graph rendering interface (powered by `vis-network`) to map out IP addresses forwarding traffic to your computer. Threatening IPs are dynamically updated and visually isolated/color-coded based on block or alert status.
 *   **User Feedback Learning Overrides:** Enables administrator overriding of false positives directly from the log console. It trains a secondary machine learning model that dynamically permits legitimate overridden traffic streams.
 
+### 🌐 7. NGFW Command Center (`/ngfw`)
+*   **MITRE ATT&CK Kill Chain Heatmap:** Maps live Sentinel-X and ensemble detections across 14 MITRE ATT&CK tactics and techniques.
+*   **Zero Trust 6-Zone Micro-Segmentation:** Interactive policy editor for DMZ, Internal, Database, Management, IoT, and Guest zones (`/api/ngfw/policies`).
+*   **5-Model AI/ML Ensemble & JA3 TLS Fingerprinting:** Unified inference interface for LightGBM, 1D CNN, Isolation Forest, BERT NLP, and DQN Policy (`/api/ngfw/predict`).
+*   **SOAR Playbooks, CEF SIEM & STIX 2.1:** One-click automated response playbooks (C2 Block, Data Exfiltration, Ransomware), Common Event Format (CEF) SIEM log export, and STIX 2.1 indicator ingestion.
+
 ---
 
 ## 🏗️ Decoupled Full-Stack Architecture
@@ -62,11 +68,16 @@ fullnxt/
 │   │   ├── dl_traffic.py       # Keras LSTM Anomaly Predictor
 │   │   ├── zero_trust.py       # Zero-Trust Context Scorer
 │   │   ├── cnn_gru_inference.py # Hybrid Sequence Classification
+│   │   ├── ngfw_suite.py       # AI-NGFW Ensemble, MITRE, Zero Trust, SOAR, CEF & STIX
 │   │   └── ...                 # Helper utilities (DPI, DNS, Geo, Voice)
-│   ├── models/                 # Trained Machine Learning & YARA Signature Files
+│   ├── models/                 # Trained ML Models (RF, LSTM, CNN-GRU, LightGBM, CNN, Isolation Forest) & YARA
+│   │   └── ngfw/               # Preserved NGFW Ensemble Models (LightGBM, 1D CNN, Isolation Forest, BERT)
 │   ├── attacks/                # Simulation Attack Suite Scripts
-│   └── logs/                   # SQLite Database Logs & Forensic PCAP folder
-└── frontend/                   # Decoupled Next.js TypeScript Dashboard (Port 3000)
+│   └── logs/                   # SQLite DB, ngfw_policies.json & Forensic PCAPs
+├── frontend/                   # Decoupled Next.js TypeScript Dashboard (Port 3000)
+│   └── src/app/ngfw/           # NGFW Command Center (/ngfw)
+├── package.json                # Root single-command launcher (npm run dev)
+└── start.mjs                   # Unified backend + frontend runner
 ```
 
 ---
@@ -107,7 +118,21 @@ cd frontend
 npm install
 npm run dev
 ```
-Open **[http://127.0.0.1:3000](http://127.0.0.1:3000)** in your browser!
+Open **[http://127.0.0.1:3000](http://127.0.0.1:3000)** in your browser, or **[http://127.0.0.1:3000/ngfw](http://127.0.0.1:3000/ngfw)** for the **NGFW Command Center**!
+
+---
+
+## 🔌 NGFW API Endpoints (Port 5000)
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/ngfw/overview` | Aggregated NGFW models, Zero Trust segments, MITRE ATT&CK events, and SOAR history |
+| `POST` | `/api/ngfw/predict` | 5-model ensemble flow prediction with JA3 TLS fingerprinting |
+| `POST` | `/api/ngfw/predict/batch` | Batch flow prediction |
+| `GET/POST/PATCH/DELETE` | `/api/ngfw/policies` | Manage 6-zone Zero Trust micro-segmentation policies |
+| `GET/POST` | `/api/ngfw/playbooks` & `/execute` | List and trigger SOAR playbooks (`c2_block`, `data_exfil`, `ransomware`) |
+| `GET` | `/api/ngfw/siem/cef` | Export recent security events in Common Event Format (CEF) |
+| `GET/POST` | `/api/ngfw/stix/indicators` & `/import` | List and ingest STIX 2.1 threat intelligence bundles |
+| `POST` | `/api/ngfw/biometrics/analyze` | Keystroke behavioral biometrics risk scoring |
 
 ---
 

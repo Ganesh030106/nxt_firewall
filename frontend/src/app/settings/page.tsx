@@ -49,9 +49,11 @@ export default function SettingsPage() {
 
   // 2. Fetch active settings on load
   useEffect(() => {
-    setMounted(true);
-    loadRules();
-    
+    const timer = setTimeout(() => {
+      setMounted(true);
+      loadRules();
+    }, 0);
+
     fetch("http://127.0.0.1:5000/api/settings")
       .then((r) => r.json())
       .then((data) => {
@@ -59,6 +61,8 @@ export default function SettingsPage() {
         setSensitivity(parseFloat(data.sensitivity) || 0.80);
       })
       .catch(() => {});
+
+    return () => clearTimeout(timer);
   }, []);
 
   // 3. Add block rule

@@ -9,7 +9,8 @@ import {
   Terminal, 
   HelpCircle, 
   Activity,
-  Download
+  Download,
+  Radar
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -35,6 +36,7 @@ export default function Sidebar() {
 
   const navItems = [
     { name: "Dashboard", href: "/", icon: LayoutDashboard },
+    { name: "NGFW Command", href: "/ngfw", icon: Radar },
     { name: "System Logs", href: "/system_logs", icon: Terminal },
     { name: "Settings", href: "/settings", icon: Settings },
     { name: "Help & Docs", href: "/help", icon: HelpCircle },

@@ -1,0 +1,34 @@
+{
+  "architecture": "7-layer 1D CNN",
+  "input_shape": [
+    784,
+    1
+  ],
+  "num_classes": 20,
+  "classes": [
+    "VPN-Chat",
+    "VPN-Email",
+    "VPN-FileTransfer",
+    "VPN-P2P",
+    "VPN-Streaming",
+    "VPN-VoIP",
+    "VPN-Browsing",
+    "NonVPN-Chat",
+    "NonVPN-Email",
+    "NonVPN-FileTransfer",
+    "NonVPN-P2P",
+    "NonVPN-Streaming",
+    "NonVPN-VoIP",
+    "NonVPN-Browsing",
+    "Tor-Browsing",
+    "Tor-Chat",
+    "Tor-P2P",
+    "Malicious-C2",
+    "Malicious-Exfil",
+    "Malicious-Tunnel"
+  ],
+  "test_accuracy": 0.4749999940395355,
+  "test_loss": 1.3864480257034302,
+  "epochs_trained": 17,
+  "trained_at": "2026-03-18T10:21:17.843481"
+}

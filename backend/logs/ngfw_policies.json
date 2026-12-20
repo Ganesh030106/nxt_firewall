@@ -1,0 +1,90 @@
+[
+  {
+    "id": "p1",
+    "name": "DMZ to Internal",
+    "source": "DMZ (10.0.1.0/24)",
+    "destination": "Internal (10.0.10.0/24)",
+    "protocol": "TCP",
+    "ports": "443, 8443",
+    "action": "ALLOW",
+    "enabled": true,
+    "priority": 100
+  },
+  {
+    "id": "p2",
+    "name": "Internal to Database",
+    "source": "Internal (10.0.10.0/24)",
+    "destination": "Database (10.0.20.0/24)",
+    "protocol": "TCP",
+    "ports": "5432, 3306, 6379",
+    "action": "ALLOW",
+    "enabled": true,
+    "priority": 100
+  },
+  {
+    "id": "p3",
+    "name": "Block Guest to DB",
+    "source": "Guest (10.0.50.0/24)",
+    "destination": "Database (10.0.20.0/24)",
+    "protocol": "ANY",
+    "ports": "*",
+    "action": "DENY",
+    "enabled": true,
+    "priority": 200
+  },
+  {
+    "id": "p4",
+    "name": "Block IoT to Mgmt",
+    "source": "IoT (10.0.40.0/24)",
+    "destination": "Management (10.0.30.0/24)",
+    "protocol": "ANY",
+    "ports": "*",
+    "action": "DENY",
+    "enabled": true,
+    "priority": 200
+  },
+  {
+    "id": "p5",
+    "name": "Allow DNS",
+    "source": "ANY",
+    "destination": "DNS Servers",
+    "protocol": "UDP",
+    "ports": "53",
+    "action": "ALLOW",
+    "enabled": true,
+    "priority": 50
+  },
+  {
+    "id": "p6",
+    "name": "Block Tor Exit Nodes",
+    "source": "Threat Intel: Tor",
+    "destination": "ANY",
+    "protocol": "ANY",
+    "ports": "*",
+    "action": "DENY",
+    "enabled": true,
+    "priority": 300
+  },
+  {
+    "id": "p7",
+    "name": "Rate Limit IoT",
+    "source": "IoT (10.0.40.0/24)",
+    "destination": "ANY",
+    "protocol": "ANY",
+    "ports": "*",
+    "action": "RATE_LIMIT",
+    "enabled": true,
+    "priority": 150
+  },
+  {
+    "id": "p99",
+    "name": "Default Deny",
+    "source": "ANY",
+    "destination": "ANY",
+    "protocol": "ANY",
+    "ports": "*",
+    "action": "DENY",
+    "enabled": true,
+    "priority": 0
+  }
+]

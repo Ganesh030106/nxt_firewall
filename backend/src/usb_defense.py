@@ -1,6 +1,6 @@
 try:
     import wmi
-except ImportError:
+except Exception:
     wmi = None
 
 try:
