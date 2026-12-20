@@ -77,6 +77,12 @@ fullnxt/
 *   **Nmap:** Must be installed on your OS and added to system PATH variables.
 *   **Elevated Shell:** Packet sniffing interfaces (Scapy) and keyboard hooks require Administrator/Root permissions.
 
+### Quick Start (Single Command)
+Once dependencies are installed in `backend/venv` and `frontend/`, run both services together from `fullnxt/`:
+```bash
+npm run dev
+```
+
 ### Step 1: Start the Backend Sniffer (Elevated Terminal)
 ```bash
 # 1. Navigate to the backend directory

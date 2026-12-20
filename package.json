@@ -1,0 +1,8 @@
+{
+  "name": "sentinel-x",
+  "private": true,
+  "scripts": {
+    "dev": "node start.mjs",
+    "start": "node start.mjs"
+  }
+}
